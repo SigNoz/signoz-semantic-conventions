@@ -25,6 +25,8 @@ func TestMetricConstructorOptions(t *testing.T) {
 		{"meterconv/LogCountObservable", constructorTest(meterconv.NewLogCountObservable, "signoz.meter.log.count", "The number of log records observed.", "1", false, nil)},
 		{"meterconv/LogSize", constructorTest(meterconv.NewLogSize, "signoz.meter.log.size", "The size of log records observed.", "By", false, nil)},
 		{"meterconv/LogSizeObservable", constructorTest(meterconv.NewLogSizeObservable, "signoz.meter.log.size", "The size of log records observed.", "By", false, nil)},
+		{"meterconv/MetricDatapointCondensedCount", constructorTest(meterconv.NewMetricDatapointCondensedCount, "signoz.meter.metric.datapoint.condensed.count", "The number of condensed metric data points indexed.", "1", false, nil)},
+		{"meterconv/MetricDatapointCondensedCountObservable", constructorTest(meterconv.NewMetricDatapointCondensedCountObservable, "signoz.meter.metric.datapoint.condensed.count", "The number of condensed metric data points indexed.", "1", false, nil)},
 		{"meterconv/MetricDatapointCount", constructorTest(meterconv.NewMetricDatapointCount, "signoz.meter.metric.datapoint.count", "The number of metric data points indexed.", "1", false, nil)},
 		{"meterconv/MetricDatapointCountObservable", constructorTest(meterconv.NewMetricDatapointCountObservable, "signoz.meter.metric.datapoint.count", "The number of metric data points indexed.", "1", false, nil)},
 		{"meterconv/MetricDatapointIngestedCount", constructorTest(meterconv.NewMetricDatapointIngestedCount, "signoz.meter.metric.datapoint.ingested.count", "The number of metric data points ingested.", "1", false, nil)},

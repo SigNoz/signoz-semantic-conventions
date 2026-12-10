@@ -637,6 +637,227 @@ func (LogSizeObservable) AttrServiceName(val string) attribute.KeyValue {
 	return attribute.String("service.name", val)
 }
 
+// MetricDatapointCondensedCount is an instrument used to record metric values
+// conforming to the "signoz.meter.metric.datapoint.condensed.count" semantic
+// conventions. It represents the number of condensed metric data points indexed.
+type MetricDatapointCondensedCount struct {
+	metric.Int64Counter
+}
+
+var newMetricDatapointCondensedCountOpts = []metric.Int64CounterOption{
+	metric.WithDescription("The number of condensed metric data points indexed."),
+	metric.WithUnit("1"),
+}
+
+// NewMetricDatapointCondensedCount returns a new MetricDatapointCondensedCount
+// instrument.
+func NewMetricDatapointCondensedCount(
+	m metric.Meter,
+	opt ...metric.Int64CounterOption,
+) (MetricDatapointCondensedCount, error) {
+	// Check if the meter is nil.
+	if m == nil {
+		return MetricDatapointCondensedCount{noop.Int64Counter{}}, nil
+	}
+
+	if len(opt) == 0 {
+		opt = newMetricDatapointCondensedCountOpts
+	} else {
+		opt = append(opt[:len(opt):len(opt)], newMetricDatapointCondensedCountOpts...)
+	}
+
+	i, err := m.Int64Counter(
+		"signoz.meter.metric.datapoint.condensed.count",
+		opt...,
+	)
+	if err != nil {
+		return MetricDatapointCondensedCount{noop.Int64Counter{}}, err
+	}
+	return MetricDatapointCondensedCount{i}, nil
+}
+
+// Inst returns the underlying metric instrument.
+func (m MetricDatapointCondensedCount) Inst() metric.Int64Counter {
+	return m.Int64Counter
+}
+
+// Name returns the semantic convention name of the instrument.
+func (MetricDatapointCondensedCount) Name() string {
+	return "signoz.meter.metric.datapoint.condensed.count"
+}
+
+// Unit returns the semantic convention unit of the instrument
+func (MetricDatapointCondensedCount) Unit() string {
+	return "1"
+}
+
+// Description returns the semantic convention description of the instrument
+func (MetricDatapointCondensedCount) Description() string {
+	return "The number of condensed metric data points indexed."
+}
+
+// Add adds incr to the existing count for attrs.
+//
+// All additional attrs passed are included in the recorded value.
+//
+// A metric reduction rule condenses the data points of many series into
+// one series, with one data point per minute. Each such condensed data
+// point counts as one.
+// Metrics whose name starts with `signoz` or `otelcol` are not counted.
+// Its attributes are the resource attributes the rule kept, recorded
+// under their own keys with their values as strings.
+func (m MetricDatapointCondensedCount) Add(
+	ctx context.Context,
+	incr int64,
+	attrs ...attribute.KeyValue,
+) {
+	if !m.Int64Counter.Enabled(ctx) {
+		return
+	}
+	if len(attrs) == 0 {
+		m.Int64Counter.Add(ctx, incr)
+		return
+	}
+
+	o := metricpool.AddOptions()
+	defer metricpool.PutAddOptions(o)
+
+	*o = append(
+		*o,
+		metric.WithAttributes(
+			attrs...,
+		),
+	)
+
+	m.Int64Counter.Add(ctx, incr, *o...)
+}
+
+// AddSet adds incr to the existing count for set.
+//
+// A metric reduction rule condenses the data points of many series into
+// one series, with one data point per minute. Each such condensed data
+// point counts as one.
+// Metrics whose name starts with `signoz` or `otelcol` are not counted.
+// Its attributes are the resource attributes the rule kept, recorded
+// under their own keys with their values as strings.
+func (m MetricDatapointCondensedCount) AddSet(ctx context.Context, incr int64, set attribute.Set) {
+	if !m.Int64Counter.Enabled(ctx) {
+		return
+	}
+	if set.Len() == 0 {
+		m.Int64Counter.Add(ctx, incr)
+		return
+	}
+
+	o := metricpool.AddOptions()
+	defer metricpool.PutAddOptions(o)
+
+	*o = append(*o, metric.WithAttributeSet(set))
+	m.Int64Counter.Add(ctx, incr, *o...)
+}
+
+// AttrDeploymentEnvironment returns an optional attribute for the
+// "deployment.environment" semantic convention. It represents the deprecated,
+// use `deployment.environment.name` instead.
+func (MetricDatapointCondensedCount) AttrDeploymentEnvironment(val string) attribute.KeyValue {
+	return attribute.String("deployment.environment", val)
+}
+
+// AttrHostName returns an optional attribute for the "host.name" semantic
+// convention. It represents the name of the host. On UNIX systems, it may
+// contain what the hostname command returns, or the fully qualified hostname, or
+// another name specified by the user.
+func (MetricDatapointCondensedCount) AttrHostName(val string) attribute.KeyValue {
+	return attribute.String("host.name", val)
+}
+
+// AttrServiceName returns an optional attribute for the "service.name" semantic
+// convention. It represents the logical name of the service.
+func (MetricDatapointCondensedCount) AttrServiceName(val string) attribute.KeyValue {
+	return attribute.String("service.name", val)
+}
+
+// MetricDatapointCondensedCountObservable is an instrument used to record metric
+// values conforming to the "signoz.meter.metric.datapoint.condensed.count"
+// semantic conventions. It represents the number of condensed metric data points
+// indexed.
+type MetricDatapointCondensedCountObservable struct {
+	metric.Int64ObservableCounter
+}
+
+var newMetricDatapointCondensedCountObservableOpts = []metric.Int64ObservableCounterOption{
+	metric.WithDescription("The number of condensed metric data points indexed."),
+	metric.WithUnit("1"),
+}
+
+// NewMetricDatapointCondensedCountObservable returns a new
+// MetricDatapointCondensedCountObservable instrument.
+func NewMetricDatapointCondensedCountObservable(
+	m metric.Meter,
+	opt ...metric.Int64ObservableCounterOption,
+) (MetricDatapointCondensedCountObservable, error) {
+	// Check if the meter is nil.
+	if m == nil {
+		return MetricDatapointCondensedCountObservable{noop.Int64ObservableCounter{}}, nil
+	}
+
+	if len(opt) == 0 {
+		opt = newMetricDatapointCondensedCountObservableOpts
+	} else {
+		opt = append(opt[:len(opt):len(opt)], newMetricDatapointCondensedCountObservableOpts...)
+	}
+
+	i, err := m.Int64ObservableCounter(
+		"signoz.meter.metric.datapoint.condensed.count",
+		opt...,
+	)
+	if err != nil {
+		return MetricDatapointCondensedCountObservable{noop.Int64ObservableCounter{}}, err
+	}
+	return MetricDatapointCondensedCountObservable{i}, nil
+}
+
+// Inst returns the underlying metric instrument.
+func (m MetricDatapointCondensedCountObservable) Inst() metric.Int64ObservableCounter {
+	return m.Int64ObservableCounter
+}
+
+// Name returns the semantic convention name of the instrument.
+func (MetricDatapointCondensedCountObservable) Name() string {
+	return "signoz.meter.metric.datapoint.condensed.count"
+}
+
+// Unit returns the semantic convention unit of the instrument
+func (MetricDatapointCondensedCountObservable) Unit() string {
+	return "1"
+}
+
+// Description returns the semantic convention description of the instrument
+func (MetricDatapointCondensedCountObservable) Description() string {
+	return "The number of condensed metric data points indexed."
+}
+
+// AttrDeploymentEnvironment returns an optional attribute for the
+// "deployment.environment" semantic convention. It represents the deprecated,
+// use `deployment.environment.name` instead.
+func (MetricDatapointCondensedCountObservable) AttrDeploymentEnvironment(val string) attribute.KeyValue {
+	return attribute.String("deployment.environment", val)
+}
+
+// AttrHostName returns an optional attribute for the "host.name" semantic
+// convention. It represents the name of the host. On UNIX systems, it may
+// contain what the hostname command returns, or the fully qualified hostname, or
+// another name specified by the user.
+func (MetricDatapointCondensedCountObservable) AttrHostName(val string) attribute.KeyValue {
+	return attribute.String("host.name", val)
+}
+
+// AttrServiceName returns an optional attribute for the "service.name" semantic
+// convention. It represents the logical name of the service.
+func (MetricDatapointCondensedCountObservable) AttrServiceName(val string) attribute.KeyValue {
+	return attribute.String("service.name", val)
+}
+
 // MetricDatapointCount is an instrument used to record metric values conforming
 // to the "signoz.meter.metric.datapoint.count" semantic conventions. It
 // represents the number of metric data points indexed.
@@ -705,7 +926,9 @@ func (MetricDatapointCount) Description() string {
 // A summary data point counts as its number of quantiles plus two.
 // Exponential histogram data points, and metrics whose name starts with
 // `signoz` or `otelcol`, are not counted.
-// Data points that a metric reduction rule condenses are not counted.
+// Data points that a metric reduction rule condenses are not counted; the
+// data points they are condensed into are counted by
+// `signoz.meter.metric.datapoint.condensed.count`.
 func (m MetricDatapointCount) Add(
 	ctx context.Context,
 	incr int64,
@@ -740,7 +963,9 @@ func (m MetricDatapointCount) Add(
 // A summary data point counts as its number of quantiles plus two.
 // Exponential histogram data points, and metrics whose name starts with
 // `signoz` or `otelcol`, are not counted.
-// Data points that a metric reduction rule condenses are not counted.
+// Data points that a metric reduction rule condenses are not counted; the
+// data points they are condensed into are counted by
+// `signoz.meter.metric.datapoint.condensed.count`.
 func (m MetricDatapointCount) AddSet(ctx context.Context, incr int64, set attribute.Set) {
 	if !m.Int64Counter.Enabled(ctx) {
 		return

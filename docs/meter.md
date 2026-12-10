@@ -87,6 +87,25 @@ counted.
 | [`host.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.44.0/docs/registry/attributes/host.md#host-name) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Name of the host. On UNIX systems, it may contain what the hostname command returns, or the fully qualified hostname, or another name specified by the user. | `opentelemetry-test` |
 | [`service.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.44.0/docs/registry/attributes/service.md#service-name) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | Logical name of the service. | `shoppingcart` |
 
+### <a id="signoz-meter-metric-datapoint-condensed-count"></a>`signoz.meter.metric.datapoint.condensed.count`
+
+| Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
+| --- | --- | --- | --- | --- | --- |
+| `signoz.meter.metric.datapoint.condensed.count` | Counter | `1` | The number of condensed metric data points indexed. | ![Development](https://img.shields.io/badge/-development-blue) |  |
+
+A metric reduction rule condenses the data points of many series into
+one series, with one data point per minute. Each such condensed data
+point counts as one.
+Metrics whose name starts with `signoz` or `otelcol` are not counted.
+Its attributes are the resource attributes the rule kept, recorded
+under their own keys with their values as strings.
+
+| Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
+| --- | --- | --- | --- | --- | --- |
+| [`deployment.environment`](https://github.com/open-telemetry/semantic-conventions/blob/v1.44.0/docs/registry/attributes/deployment.md#deployment-environment) | ![Deprecated](https://img.shields.io/badge/-deprecated-red)<br>Replaced by `deployment.environment.name`. | `Recommended` | string | SigNoz uses this name, which OpenTelemetry has deprecated. | `staging`; `production` |
+| [`host.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.44.0/docs/registry/attributes/host.md#host-name) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Name of the host. On UNIX systems, it may contain what the hostname command returns, or the fully qualified hostname, or another name specified by the user. | `opentelemetry-test` |
+| [`service.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.44.0/docs/registry/attributes/service.md#service-name) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | Logical name of the service. | `shoppingcart` |
+
 ### <a id="signoz-meter-metric-datapoint-count"></a>`signoz.meter.metric.datapoint.count`
 
 | Name | Instrument Type | Unit (UCUM) | Description | Stability | Entity Associations |
@@ -99,7 +118,9 @@ sum, min and max when present.
 A summary data point counts as its number of quantiles plus two.
 Exponential histogram data points, and metrics whose name starts with
 `signoz` or `otelcol`, are not counted.
-Data points that a metric reduction rule condenses are not counted.
+Data points that a metric reduction rule condenses are not counted; the
+data points they are condensed into are counted by
+`signoz.meter.metric.datapoint.condensed.count`.
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
