@@ -61,6 +61,20 @@ exports.METRIC_SIGNOZ_METER_LOG_COUNT = 'signoz.meter.log.count';
 exports.METRIC_SIGNOZ_METER_LOG_SIZE = 'signoz.meter.log.size';
 
 /**
+ * The number of condensed metric data points indexed.
+ *
+ * @note A metric reduction rule condenses the data points of many series into
+ * one series, with one data point per minute. Each such condensed data
+ * point counts as one.
+ * Metrics whose name starts with `signoz` or `otelcol` are not counted.
+ * Its attributes are the resource attributes the rule kept, recorded
+ * under their own keys with their values as strings.
+ *
+ * @experimental This metric is experimental and is subject to breaking changes in minor releases of `sigsemconv`.
+ */
+exports.METRIC_SIGNOZ_METER_METRIC_DATAPOINT_CONDENSED_COUNT = 'signoz.meter.metric.datapoint.condensed.count';
+
+/**
  * The number of metric data points indexed.
  *
  * @note A gauge or sum data point counts as one. A histogram data point counts
@@ -69,7 +83,9 @@ exports.METRIC_SIGNOZ_METER_LOG_SIZE = 'signoz.meter.log.size';
  * A summary data point counts as its number of quantiles plus two.
  * Exponential histogram data points, and metrics whose name starts with
  * `signoz` or `otelcol`, are not counted.
- * Data points that a metric reduction rule condenses are not counted.
+ * Data points that a metric reduction rule condenses are not counted; the
+ * data points they are condensed into are counted by
+ * `signoz.meter.metric.datapoint.condensed.count`.
  *
  * @experimental This metric is experimental and is subject to breaking changes in minor releases of `sigsemconv`.
  */
