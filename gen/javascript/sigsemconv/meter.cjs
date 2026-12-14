@@ -32,6 +32,19 @@ exports.ATTR_CONNECTOR_ID = 'connector_id';
 exports.ATTR_SIGNOZ_IO_WORKLOAD = 'signoz.io/workload';
 
 /**
+ * Indicator that the data points are in a series that a metric reduction rule created.
+ *
+ * @example true
+ *
+ * @note Set to `true` on the indexed data points of reduced series and absent
+ * on the others. Meter attributes are recorded as strings, so the value
+ * is the string `"true"`.
+ *
+ * @experimental This attribute is experimental and is subject to breaking changes in minor releases of `sigsemconv`.
+ */
+exports.ATTR_SIGNOZ_METRIC_REDUCED = 'signoz.metric.reduced';
+
+/**
  * The amount of CPU allocatable on a Kubernetes node that runs SigNoz.
  *
  * @note The value is in CPU cores and is recorded once per node every hour.
@@ -70,8 +83,10 @@ exports.METRIC_SIGNOZ_METER_LOG_SIZE = 'signoz.meter.log.size';
  * Exponential histogram data points, and metrics whose name starts with
  * `signoz` or `otelcol`, are not counted.
  * Data points that a metric reduction rule aggregates away are not
- * counted; the data points of the reduced series they are aggregated into
- * are counted by `signoz.meter.metric.datapoint.reduced.count`.
+ * counted. Each data point of the reduced series a rule creates, one per
+ * reduced series per minute, counts as one; these are counted hourly in
+ * ClickHouse, carry `signoz.metric.reduced`, and have only the resource
+ * attributes the rule kept.
  *
  * @experimental This metric is experimental and is subject to breaking changes in minor releases of `sigsemconv`.
  */
@@ -91,19 +106,6 @@ exports.METRIC_SIGNOZ_METER_METRIC_DATAPOINT_COUNT = 'signoz.meter.metric.datapo
  * @experimental This metric is experimental and is subject to breaking changes in minor releases of `sigsemconv`.
  */
 exports.METRIC_SIGNOZ_METER_METRIC_DATAPOINT_INGESTED_COUNT = 'signoz.meter.metric.datapoint.ingested.count';
-
-/**
- * The number of data points indexed in reduced series.
- *
- * @note A metric reduction rule aggregates many series into one reduced series,
- * with one data point per minute. Each of those data points counts as one.
- * Metrics whose name starts with `signoz` or `otelcol` are not counted.
- * Its attributes are the resource attributes the rule kept, recorded
- * under their own keys with their values as strings.
- *
- * @experimental This metric is experimental and is subject to breaking changes in minor releases of `sigsemconv`.
- */
-exports.METRIC_SIGNOZ_METER_METRIC_DATAPOINT_REDUCED_COUNT = 'signoz.meter.metric.datapoint.reduced.count';
 
 /**
  * The size of metric data points observed.

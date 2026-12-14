@@ -706,8 +706,10 @@ func (MetricDatapointCount) Description() string {
 // Exponential histogram data points, and metrics whose name starts with
 // `signoz` or `otelcol`, are not counted.
 // Data points that a metric reduction rule aggregates away are not
-// counted; the data points of the reduced series they are aggregated into
-// are counted by `signoz.meter.metric.datapoint.reduced.count`.
+// counted. Each data point of the reduced series a rule creates, one per
+// reduced series per minute, counts as one; these are counted hourly in
+// ClickHouse, carry `signoz.metric.reduced`, and have only the resource
+// attributes the rule kept.
 func (m MetricDatapointCount) Add(
 	ctx context.Context,
 	incr int64,
@@ -743,8 +745,10 @@ func (m MetricDatapointCount) Add(
 // Exponential histogram data points, and metrics whose name starts with
 // `signoz` or `otelcol`, are not counted.
 // Data points that a metric reduction rule aggregates away are not
-// counted; the data points of the reduced series they are aggregated into
-// are counted by `signoz.meter.metric.datapoint.reduced.count`.
+// counted. Each data point of the reduced series a rule creates, one per
+// reduced series per minute, counts as one; these are counted hourly in
+// ClickHouse, carry `signoz.metric.reduced`, and have only the resource
+// attributes the rule kept.
 func (m MetricDatapointCount) AddSet(ctx context.Context, incr int64, set attribute.Set) {
 	if !m.Int64Counter.Enabled(ctx) {
 		return
@@ -759,6 +763,13 @@ func (m MetricDatapointCount) AddSet(ctx context.Context, incr int64, set attrib
 
 	*o = append(*o, metric.WithAttributeSet(set))
 	m.Int64Counter.Add(ctx, incr, *o...)
+}
+
+// AttrSigNozMetricReduced returns an optional attribute for the
+// "signoz.metric.reduced" semantic convention. It represents the indicator that
+// the data points are in a series that a metric reduction rule created.
+func (MetricDatapointCount) AttrSigNozMetricReduced(val bool) attribute.KeyValue {
+	return attribute.Bool("signoz.metric.reduced", val)
 }
 
 // AttrDeploymentEnvironment returns an optional attribute for the
@@ -839,6 +850,13 @@ func (MetricDatapointCountObservable) Unit() string {
 // Description returns the semantic convention description of the instrument
 func (MetricDatapointCountObservable) Description() string {
 	return "The number of metric data points indexed."
+}
+
+// AttrSigNozMetricReduced returns an optional attribute for the
+// "signoz.metric.reduced" semantic convention. It represents the indicator that
+// the data points are in a series that a metric reduction rule created.
+func (MetricDatapointCountObservable) AttrSigNozMetricReduced(val bool) attribute.KeyValue {
+	return attribute.Bool("signoz.metric.reduced", val)
 }
 
 // AttrDeploymentEnvironment returns an optional attribute for the
@@ -1081,226 +1099,6 @@ func (MetricDatapointIngestedCountObservable) AttrHostName(val string) attribute
 // AttrServiceName returns an optional attribute for the "service.name" semantic
 // convention. It represents the logical name of the service.
 func (MetricDatapointIngestedCountObservable) AttrServiceName(val string) attribute.KeyValue {
-	return attribute.String("service.name", val)
-}
-
-// MetricDatapointReducedCount is an instrument used to record metric values
-// conforming to the "signoz.meter.metric.datapoint.reduced.count" semantic
-// conventions. It represents the number of data points indexed in reduced
-// series.
-type MetricDatapointReducedCount struct {
-	metric.Int64Counter
-}
-
-var newMetricDatapointReducedCountOpts = []metric.Int64CounterOption{
-	metric.WithDescription("The number of data points indexed in reduced series."),
-	metric.WithUnit("1"),
-}
-
-// NewMetricDatapointReducedCount returns a new MetricDatapointReducedCount
-// instrument.
-func NewMetricDatapointReducedCount(
-	m metric.Meter,
-	opt ...metric.Int64CounterOption,
-) (MetricDatapointReducedCount, error) {
-	// Check if the meter is nil.
-	if m == nil {
-		return MetricDatapointReducedCount{noop.Int64Counter{}}, nil
-	}
-
-	if len(opt) == 0 {
-		opt = newMetricDatapointReducedCountOpts
-	} else {
-		opt = append(opt[:len(opt):len(opt)], newMetricDatapointReducedCountOpts...)
-	}
-
-	i, err := m.Int64Counter(
-		"signoz.meter.metric.datapoint.reduced.count",
-		opt...,
-	)
-	if err != nil {
-		return MetricDatapointReducedCount{noop.Int64Counter{}}, err
-	}
-	return MetricDatapointReducedCount{i}, nil
-}
-
-// Inst returns the underlying metric instrument.
-func (m MetricDatapointReducedCount) Inst() metric.Int64Counter {
-	return m.Int64Counter
-}
-
-// Name returns the semantic convention name of the instrument.
-func (MetricDatapointReducedCount) Name() string {
-	return "signoz.meter.metric.datapoint.reduced.count"
-}
-
-// Unit returns the semantic convention unit of the instrument
-func (MetricDatapointReducedCount) Unit() string {
-	return "1"
-}
-
-// Description returns the semantic convention description of the instrument
-func (MetricDatapointReducedCount) Description() string {
-	return "The number of data points indexed in reduced series."
-}
-
-// Add adds incr to the existing count for attrs.
-//
-// All additional attrs passed are included in the recorded value.
-//
-// A metric reduction rule aggregates many series into one reduced series,
-// with one data point per minute. Each of those data points counts as one.
-// Metrics whose name starts with `signoz` or `otelcol` are not counted.
-// Its attributes are the resource attributes the rule kept, recorded
-// under their own keys with their values as strings.
-func (m MetricDatapointReducedCount) Add(
-	ctx context.Context,
-	incr int64,
-	attrs ...attribute.KeyValue,
-) {
-	if !m.Int64Counter.Enabled(ctx) {
-		return
-	}
-	if len(attrs) == 0 {
-		m.Int64Counter.Add(ctx, incr)
-		return
-	}
-
-	o := metricpool.AddOptions()
-	defer metricpool.PutAddOptions(o)
-
-	*o = append(
-		*o,
-		metric.WithAttributes(
-			attrs...,
-		),
-	)
-
-	m.Int64Counter.Add(ctx, incr, *o...)
-}
-
-// AddSet adds incr to the existing count for set.
-//
-// A metric reduction rule aggregates many series into one reduced series,
-// with one data point per minute. Each of those data points counts as one.
-// Metrics whose name starts with `signoz` or `otelcol` are not counted.
-// Its attributes are the resource attributes the rule kept, recorded
-// under their own keys with their values as strings.
-func (m MetricDatapointReducedCount) AddSet(ctx context.Context, incr int64, set attribute.Set) {
-	if !m.Int64Counter.Enabled(ctx) {
-		return
-	}
-	if set.Len() == 0 {
-		m.Int64Counter.Add(ctx, incr)
-		return
-	}
-
-	o := metricpool.AddOptions()
-	defer metricpool.PutAddOptions(o)
-
-	*o = append(*o, metric.WithAttributeSet(set))
-	m.Int64Counter.Add(ctx, incr, *o...)
-}
-
-// AttrDeploymentEnvironment returns an optional attribute for the
-// "deployment.environment" semantic convention. It represents the deprecated,
-// use `deployment.environment.name` instead.
-func (MetricDatapointReducedCount) AttrDeploymentEnvironment(val string) attribute.KeyValue {
-	return attribute.String("deployment.environment", val)
-}
-
-// AttrHostName returns an optional attribute for the "host.name" semantic
-// convention. It represents the name of the host. On UNIX systems, it may
-// contain what the hostname command returns, or the fully qualified hostname, or
-// another name specified by the user.
-func (MetricDatapointReducedCount) AttrHostName(val string) attribute.KeyValue {
-	return attribute.String("host.name", val)
-}
-
-// AttrServiceName returns an optional attribute for the "service.name" semantic
-// convention. It represents the logical name of the service.
-func (MetricDatapointReducedCount) AttrServiceName(val string) attribute.KeyValue {
-	return attribute.String("service.name", val)
-}
-
-// MetricDatapointReducedCountObservable is an instrument used to record metric
-// values conforming to the "signoz.meter.metric.datapoint.reduced.count"
-// semantic conventions. It represents the number of data points indexed in
-// reduced series.
-type MetricDatapointReducedCountObservable struct {
-	metric.Int64ObservableCounter
-}
-
-var newMetricDatapointReducedCountObservableOpts = []metric.Int64ObservableCounterOption{
-	metric.WithDescription("The number of data points indexed in reduced series."),
-	metric.WithUnit("1"),
-}
-
-// NewMetricDatapointReducedCountObservable returns a new
-// MetricDatapointReducedCountObservable instrument.
-func NewMetricDatapointReducedCountObservable(
-	m metric.Meter,
-	opt ...metric.Int64ObservableCounterOption,
-) (MetricDatapointReducedCountObservable, error) {
-	// Check if the meter is nil.
-	if m == nil {
-		return MetricDatapointReducedCountObservable{noop.Int64ObservableCounter{}}, nil
-	}
-
-	if len(opt) == 0 {
-		opt = newMetricDatapointReducedCountObservableOpts
-	} else {
-		opt = append(opt[:len(opt):len(opt)], newMetricDatapointReducedCountObservableOpts...)
-	}
-
-	i, err := m.Int64ObservableCounter(
-		"signoz.meter.metric.datapoint.reduced.count",
-		opt...,
-	)
-	if err != nil {
-		return MetricDatapointReducedCountObservable{noop.Int64ObservableCounter{}}, err
-	}
-	return MetricDatapointReducedCountObservable{i}, nil
-}
-
-// Inst returns the underlying metric instrument.
-func (m MetricDatapointReducedCountObservable) Inst() metric.Int64ObservableCounter {
-	return m.Int64ObservableCounter
-}
-
-// Name returns the semantic convention name of the instrument.
-func (MetricDatapointReducedCountObservable) Name() string {
-	return "signoz.meter.metric.datapoint.reduced.count"
-}
-
-// Unit returns the semantic convention unit of the instrument
-func (MetricDatapointReducedCountObservable) Unit() string {
-	return "1"
-}
-
-// Description returns the semantic convention description of the instrument
-func (MetricDatapointReducedCountObservable) Description() string {
-	return "The number of data points indexed in reduced series."
-}
-
-// AttrDeploymentEnvironment returns an optional attribute for the
-// "deployment.environment" semantic convention. It represents the deprecated,
-// use `deployment.environment.name` instead.
-func (MetricDatapointReducedCountObservable) AttrDeploymentEnvironment(val string) attribute.KeyValue {
-	return attribute.String("deployment.environment", val)
-}
-
-// AttrHostName returns an optional attribute for the "host.name" semantic
-// convention. It represents the name of the host. On UNIX systems, it may
-// contain what the hostname command returns, or the fully qualified hostname, or
-// another name specified by the user.
-func (MetricDatapointReducedCountObservable) AttrHostName(val string) attribute.KeyValue {
-	return attribute.String("host.name", val)
-}
-
-// AttrServiceName returns an optional attribute for the "service.name" semantic
-// convention. It represents the logical name of the service.
-func (MetricDatapointReducedCountObservable) AttrServiceName(val string) attribute.KeyValue {
 	return attribute.String("service.name", val)
 }
 

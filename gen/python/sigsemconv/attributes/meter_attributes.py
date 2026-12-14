@@ -16,3 +16,11 @@ Note: The value of the node's `signoz.io/workload` label.
 Known values: `clickhouse`, `redpanda`, `consumers`, `zookeeper`,
 `gateway`, `signoz`.
 """
+
+SIGNOZ_METRIC_REDUCED: Final = "signoz.metric.reduced"
+"""
+Indicator that the data points are in a series that a metric reduction rule created.
+Note: Set to `true` on the indexed data points of reduced series and absent
+on the others. Meter attributes are recorded as strings, so the value
+is the string `"true"`.
+"""

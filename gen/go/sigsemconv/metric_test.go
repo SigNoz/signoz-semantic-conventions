@@ -29,8 +29,6 @@ func TestMetricConstructorOptions(t *testing.T) {
 		{"meterconv/MetricDatapointCountObservable", constructorTest(meterconv.NewMetricDatapointCountObservable, "signoz.meter.metric.datapoint.count", "The number of metric data points indexed.", "1", false, nil)},
 		{"meterconv/MetricDatapointIngestedCount", constructorTest(meterconv.NewMetricDatapointIngestedCount, "signoz.meter.metric.datapoint.ingested.count", "The number of metric data points ingested.", "1", false, nil)},
 		{"meterconv/MetricDatapointIngestedCountObservable", constructorTest(meterconv.NewMetricDatapointIngestedCountObservable, "signoz.meter.metric.datapoint.ingested.count", "The number of metric data points ingested.", "1", false, nil)},
-		{"meterconv/MetricDatapointReducedCount", constructorTest(meterconv.NewMetricDatapointReducedCount, "signoz.meter.metric.datapoint.reduced.count", "The number of data points indexed in reduced series.", "1", false, nil)},
-		{"meterconv/MetricDatapointReducedCountObservable", constructorTest(meterconv.NewMetricDatapointReducedCountObservable, "signoz.meter.metric.datapoint.reduced.count", "The number of data points indexed in reduced series.", "1", false, nil)},
 		{"meterconv/MetricDatapointSize", constructorTest(meterconv.NewMetricDatapointSize, "signoz.meter.metric.datapoint.size", "The size of metric data points observed.", "By", false, nil)},
 		{"meterconv/MetricDatapointSizeObservable", constructorTest(meterconv.NewMetricDatapointSizeObservable, "signoz.meter.metric.datapoint.size", "The size of metric data points observed.", "By", false, nil)},
 		{"meterconv/SpanCount", constructorTest(meterconv.NewSpanCount, "signoz.meter.span.count", "The number of spans observed.", "1", false, nil)},

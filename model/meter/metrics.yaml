@@ -93,28 +93,10 @@ groups:
     Exponential histogram data points, and metrics whose name starts with
     `signoz` or `otelcol`, are not counted.
     Data points that a metric reduction rule aggregates away are not
-    counted; the data points of the reduced series they are aggregated into
-    are counted by `signoz.meter.metric.datapoint.reduced.count`.
-  instrument: counter
-  unit: "1"
-  annotations:
-    signoz:
-      policy_exceptions:
-      - counter_unit_one
-  extends: attributes.signoz.meter.common
-
-- id: metric.signoz.meter.metric.datapoint.reduced.count
-  type: metric
-  metric_name: signoz.meter.metric.datapoint.reduced.count
-  stability: development
-  brief: >
-    The number of data points indexed in reduced series.
-  note: |
-    A metric reduction rule aggregates many series into one reduced series,
-    with one data point per minute. Each of those data points counts as one.
-    Metrics whose name starts with `signoz` or `otelcol` are not counted.
-    Its attributes are the resource attributes the rule kept, recorded
-    under their own keys with their values as strings.
+    counted. Each data point of the reduced series a rule creates, one per
+    reduced series per minute, counts as one; these are counted hourly in
+    ClickHouse, carry `signoz.metric.reduced`, and have only the resource
+    attributes the rule kept.
   instrument: counter
   unit: "1"
   annotations:
@@ -122,12 +104,18 @@ groups:
       policy_exceptions:
       - counter_unit_one
   attributes:
+  - ref: connector_id
+    requirement_level:
+      conditionally_required: Unless `signoz.metric.reduced` is set.
   - ref: service.name
     requirement_level: recommended
   - ref: deployment.environment
     requirement_level: recommended
   - ref: host.name
     requirement_level: recommended
+  - ref: signoz.metric.reduced
+    requirement_level:
+      conditionally_required: If the data points are in a reduced series.
 
 - id: metric.signoz.meter.metric.datapoint.ingested.count
   type: metric

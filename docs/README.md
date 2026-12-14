@@ -30,6 +30,7 @@
 
 - [`connector_id`](meter.md#connector-id): The identifier of the meter connector instance that produced the metric.
 - [`signoz.io/workload`](meter.md#signoz-io-workload): The SigNoz workload a Kubernetes node is dedicated to.
+- [`signoz.metric.reduced`](meter.md#signoz-metric-reduced): Indicator that the data points are in a series that a metric reduction rule created.
 
 ### [`resource`](resource.md)
 
@@ -65,7 +66,6 @@
 - [`signoz.meter.log.size`](meter.md#signoz-meter-log-size): The size of log records observed.
 - [`signoz.meter.metric.datapoint.count`](meter.md#signoz-meter-metric-datapoint-count): The number of metric data points indexed.
 - [`signoz.meter.metric.datapoint.ingested.count`](meter.md#signoz-meter-metric-datapoint-ingested-count): The number of metric data points ingested.
-- [`signoz.meter.metric.datapoint.reduced.count`](meter.md#signoz-meter-metric-datapoint-reduced-count): The number of data points indexed in reduced series.
 - [`signoz.meter.metric.datapoint.size`](meter.md#signoz-meter-metric-datapoint-size): The size of metric data points observed.
 - [`signoz.meter.span.count`](meter.md#signoz-meter-span-count): The number of spans observed.
 - [`signoz.meter.span.size`](meter.md#signoz-meter-span-size): The size of spans observed.
