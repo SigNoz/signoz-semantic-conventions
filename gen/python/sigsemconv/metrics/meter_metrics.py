@@ -78,31 +78,6 @@ def create_signoz_meter_log_size(meter: Meter) -> Counter:
     )
 
 
-SIGNOZ_METER_METRIC_DATAPOINT_CONDENSED_COUNT: Final = (
-    "signoz.meter.metric.datapoint.condensed.count"
-)
-"""
-The number of condensed metric data points indexed.
-Instrument: counter
-Unit: 1
-Note: A metric reduction rule condenses the data points of many series into
-one series, with one data point per minute. Each such condensed data
-point counts as one.
-Metrics whose name starts with `signoz` or `otelcol` are not counted.
-Its attributes are the resource attributes the rule kept, recorded
-under their own keys with their values as strings.
-"""
-
-
-def create_signoz_meter_metric_datapoint_condensed_count(meter: Meter) -> Counter:
-    """The number of condensed metric data points indexed"""
-    return meter.create_counter(
-        name=SIGNOZ_METER_METRIC_DATAPOINT_CONDENSED_COUNT,
-        description="The number of condensed metric data points indexed.",
-        unit="1",
-    )
-
-
 SIGNOZ_METER_METRIC_DATAPOINT_COUNT: Final = "signoz.meter.metric.datapoint.count"
 """
 The number of metric data points indexed.
@@ -114,9 +89,9 @@ sum, min and max when present.
 A summary data point counts as its number of quantiles plus two.
 Exponential histogram data points, and metrics whose name starts with
 `signoz` or `otelcol`, are not counted.
-Data points that a metric reduction rule condenses are not counted; the
-data points they are condensed into are counted by
-`signoz.meter.metric.datapoint.condensed.count`.
+Data points that a metric reduction rule aggregates away are not
+counted; the data points of the reduced series they are aggregated into
+are counted by `signoz.meter.metric.datapoint.reduced.count`.
 """
 
 
@@ -142,7 +117,7 @@ sum, min and max when present.
 A summary data point counts as its number of quantiles plus two.
 Exponential histogram data points, and metrics whose name starts with
 `signoz` or `otelcol`, are not counted.
-Data points that a metric reduction rule condenses are counted.
+Data points that a metric reduction rule aggregates away are counted.
 """
 
 
@@ -151,6 +126,30 @@ def create_signoz_meter_metric_datapoint_ingested_count(meter: Meter) -> Counter
     return meter.create_counter(
         name=SIGNOZ_METER_METRIC_DATAPOINT_INGESTED_COUNT,
         description="The number of metric data points ingested.",
+        unit="1",
+    )
+
+
+SIGNOZ_METER_METRIC_DATAPOINT_REDUCED_COUNT: Final = (
+    "signoz.meter.metric.datapoint.reduced.count"
+)
+"""
+The number of data points indexed in reduced series.
+Instrument: counter
+Unit: 1
+Note: A metric reduction rule aggregates many series into one reduced series,
+with one data point per minute. Each of those data points counts as one.
+Metrics whose name starts with `signoz` or `otelcol` are not counted.
+Its attributes are the resource attributes the rule kept, recorded
+under their own keys with their values as strings.
+"""
+
+
+def create_signoz_meter_metric_datapoint_reduced_count(meter: Meter) -> Counter:
+    """The number of data points indexed in reduced series"""
+    return meter.create_counter(
+        name=SIGNOZ_METER_METRIC_DATAPOINT_REDUCED_COUNT,
+        description="The number of data points indexed in reduced series.",
         unit="1",
     )
 

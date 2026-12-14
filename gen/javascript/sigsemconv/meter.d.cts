@@ -57,20 +57,6 @@ export declare const METRIC_SIGNOZ_METER_LOG_COUNT: 'signoz.meter.log.count';
 export declare const METRIC_SIGNOZ_METER_LOG_SIZE: 'signoz.meter.log.size';
 
 /**
- * The number of condensed metric data points indexed.
- *
- * @note A metric reduction rule condenses the data points of many series into
- * one series, with one data point per minute. Each such condensed data
- * point counts as one.
- * Metrics whose name starts with `signoz` or `otelcol` are not counted.
- * Its attributes are the resource attributes the rule kept, recorded
- * under their own keys with their values as strings.
- *
- * @experimental This metric is experimental and is subject to breaking changes in minor releases of `sigsemconv`.
- */
-export declare const METRIC_SIGNOZ_METER_METRIC_DATAPOINT_CONDENSED_COUNT: 'signoz.meter.metric.datapoint.condensed.count';
-
-/**
  * The number of metric data points indexed.
  *
  * @note A gauge or sum data point counts as one. A histogram data point counts
@@ -79,9 +65,9 @@ export declare const METRIC_SIGNOZ_METER_METRIC_DATAPOINT_CONDENSED_COUNT: 'sign
  * A summary data point counts as its number of quantiles plus two.
  * Exponential histogram data points, and metrics whose name starts with
  * `signoz` or `otelcol`, are not counted.
- * Data points that a metric reduction rule condenses are not counted; the
- * data points they are condensed into are counted by
- * `signoz.meter.metric.datapoint.condensed.count`.
+ * Data points that a metric reduction rule aggregates away are not
+ * counted; the data points of the reduced series they are aggregated into
+ * are counted by `signoz.meter.metric.datapoint.reduced.count`.
  *
  * @experimental This metric is experimental and is subject to breaking changes in minor releases of `sigsemconv`.
  */
@@ -96,11 +82,24 @@ export declare const METRIC_SIGNOZ_METER_METRIC_DATAPOINT_COUNT: 'signoz.meter.m
  * A summary data point counts as its number of quantiles plus two.
  * Exponential histogram data points, and metrics whose name starts with
  * `signoz` or `otelcol`, are not counted.
- * Data points that a metric reduction rule condenses are counted.
+ * Data points that a metric reduction rule aggregates away are counted.
  *
  * @experimental This metric is experimental and is subject to breaking changes in minor releases of `sigsemconv`.
  */
 export declare const METRIC_SIGNOZ_METER_METRIC_DATAPOINT_INGESTED_COUNT: 'signoz.meter.metric.datapoint.ingested.count';
+
+/**
+ * The number of data points indexed in reduced series.
+ *
+ * @note A metric reduction rule aggregates many series into one reduced series,
+ * with one data point per minute. Each of those data points counts as one.
+ * Metrics whose name starts with `signoz` or `otelcol` are not counted.
+ * Its attributes are the resource attributes the rule kept, recorded
+ * under their own keys with their values as strings.
+ *
+ * @experimental This metric is experimental and is subject to breaking changes in minor releases of `sigsemconv`.
+ */
+export declare const METRIC_SIGNOZ_METER_METRIC_DATAPOINT_REDUCED_COUNT: 'signoz.meter.metric.datapoint.reduced.count';
 
 /**
  * The size of metric data points observed.
