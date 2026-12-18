@@ -11,6 +11,7 @@
 | --- | --- | --- | --- | --- |
 | [`connector_id`](#connector-id) | ![Development](https://img.shields.io/badge/-development-blue) | string | The identifier of the meter connector instance that produced the metric. | `0b8f4a6e-2c1d-4e5f-9a7b-3c6d8e1f2a4b` |
 | [`signoz.io/workload`](#signoz-io-workload) | ![Development](https://img.shields.io/badge/-development-blue) | string | The SigNoz workload a Kubernetes node is dedicated to. | `clickhouse` |
+| [`signoz.metric.reduced`](#signoz-metric-reduced) | ![Development](https://img.shields.io/badge/-development-blue) | string | Indicator that the data points are in a series that a metric reduction rule created. | `true` |
 
 ### <a id="connector-id"></a>`connector_id`
 
@@ -34,6 +35,17 @@ The value of the node's `signoz.io/workload` label.
 
 Known values: `clickhouse`, `redpanda`, `consumers`, `zookeeper`,
 `gateway`, `signoz`.
+
+### <a id="signoz-metric-reduced"></a>`signoz.metric.reduced`
+
+Indicator that the data points are in a series that a metric reduction rule created.
+
+- **Value Type:** string
+- **Stability:** ![Development](https://img.shields.io/badge/-development-blue)
+- **Examples:** `true`
+
+Set to `"true"` on the indexed data points of reduced series and
+absent on the others.
 
 ## Metrics
 
@@ -99,14 +111,19 @@ sum, min and max when present.
 A summary data point counts as its number of quantiles plus two.
 Exponential histogram data points, and metrics whose name starts with
 `signoz` or `otelcol`, are not counted.
-Data points that a metric reduction rule condenses are not counted.
+Data points that a metric reduction rule aggregates away are not
+counted. Each data point of the reduced series a rule creates, one per
+reduced series per minute, counts as one; these are counted hourly in
+ClickHouse, carry `signoz.metric.reduced`, and have only the resource
+attributes the rule kept.
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |
-| [`connector_id`](#connector-id) | ![Development](https://img.shields.io/badge/-development-blue) | `Required` | string | The identifier of the meter connector instance that produced the metric. | `0b8f4a6e-2c1d-4e5f-9a7b-3c6d8e1f2a4b` |
+| [`connector_id`](#connector-id) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` Unless `signoz.metric.reduced` is set. | string | The identifier of the meter connector instance that produced the metric. | `0b8f4a6e-2c1d-4e5f-9a7b-3c6d8e1f2a4b` |
 | [`deployment.environment`](https://github.com/open-telemetry/semantic-conventions/blob/v1.44.0/docs/registry/attributes/deployment.md#deployment-environment) | ![Deprecated](https://img.shields.io/badge/-deprecated-red)<br>Replaced by `deployment.environment.name`. | `Recommended` | string | SigNoz uses this name, which OpenTelemetry has deprecated. | `staging`; `production` |
 | [`host.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.44.0/docs/registry/attributes/host.md#host-name) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Name of the host. On UNIX systems, it may contain what the hostname command returns, or the fully qualified hostname, or another name specified by the user. | `opentelemetry-test` |
 | [`service.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.44.0/docs/registry/attributes/service.md#service-name) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | Logical name of the service. | `shoppingcart` |
+| [`signoz.metric.reduced`](#signoz-metric-reduced) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` If the data points are in a reduced series. | string | Indicator that the data points are in a series that a metric reduction rule created. | `true` |
 
 ### <a id="signoz-meter-metric-datapoint-ingested-count"></a>`signoz.meter.metric.datapoint.ingested.count`
 
@@ -120,7 +137,7 @@ sum, min and max when present.
 A summary data point counts as its number of quantiles plus two.
 Exponential histogram data points, and metrics whose name starts with
 `signoz` or `otelcol`, are not counted.
-Data points that a metric reduction rule condenses are counted.
+Data points that a metric reduction rule aggregates away are counted.
 
 | Key | Stability | [Requirement Level](https://opentelemetry.io/docs/specs/semconv/general/attribute-requirement-level/) | Value Type | Description | Example Values |
 | --- | --- | --- | --- | --- | --- |

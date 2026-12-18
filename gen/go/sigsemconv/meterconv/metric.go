@@ -705,7 +705,11 @@ func (MetricDatapointCount) Description() string {
 // A summary data point counts as its number of quantiles plus two.
 // Exponential histogram data points, and metrics whose name starts with
 // `signoz` or `otelcol`, are not counted.
-// Data points that a metric reduction rule condenses are not counted.
+// Data points that a metric reduction rule aggregates away are not
+// counted. Each data point of the reduced series a rule creates, one per
+// reduced series per minute, counts as one; these are counted hourly in
+// ClickHouse, carry `signoz.metric.reduced`, and have only the resource
+// attributes the rule kept.
 func (m MetricDatapointCount) Add(
 	ctx context.Context,
 	incr int64,
@@ -740,7 +744,11 @@ func (m MetricDatapointCount) Add(
 // A summary data point counts as its number of quantiles plus two.
 // Exponential histogram data points, and metrics whose name starts with
 // `signoz` or `otelcol`, are not counted.
-// Data points that a metric reduction rule condenses are not counted.
+// Data points that a metric reduction rule aggregates away are not
+// counted. Each data point of the reduced series a rule creates, one per
+// reduced series per minute, counts as one; these are counted hourly in
+// ClickHouse, carry `signoz.metric.reduced`, and have only the resource
+// attributes the rule kept.
 func (m MetricDatapointCount) AddSet(ctx context.Context, incr int64, set attribute.Set) {
 	if !m.Int64Counter.Enabled(ctx) {
 		return
@@ -755,6 +763,13 @@ func (m MetricDatapointCount) AddSet(ctx context.Context, incr int64, set attrib
 
 	*o = append(*o, metric.WithAttributeSet(set))
 	m.Int64Counter.Add(ctx, incr, *o...)
+}
+
+// AttrSigNozMetricReduced returns an optional attribute for the
+// "signoz.metric.reduced" semantic convention. It represents the indicator that
+// the data points are in a series that a metric reduction rule created.
+func (MetricDatapointCount) AttrSigNozMetricReduced(val string) attribute.KeyValue {
+	return attribute.String("signoz.metric.reduced", val)
 }
 
 // AttrDeploymentEnvironment returns an optional attribute for the
@@ -835,6 +850,13 @@ func (MetricDatapointCountObservable) Unit() string {
 // Description returns the semantic convention description of the instrument
 func (MetricDatapointCountObservable) Description() string {
 	return "The number of metric data points indexed."
+}
+
+// AttrSigNozMetricReduced returns an optional attribute for the
+// "signoz.metric.reduced" semantic convention. It represents the indicator that
+// the data points are in a series that a metric reduction rule created.
+func (MetricDatapointCountObservable) AttrSigNozMetricReduced(val string) attribute.KeyValue {
+	return attribute.String("signoz.metric.reduced", val)
 }
 
 // AttrDeploymentEnvironment returns an optional attribute for the
@@ -927,7 +949,7 @@ func (MetricDatapointIngestedCount) Description() string {
 // A summary data point counts as its number of quantiles plus two.
 // Exponential histogram data points, and metrics whose name starts with
 // `signoz` or `otelcol`, are not counted.
-// Data points that a metric reduction rule condenses are counted.
+// Data points that a metric reduction rule aggregates away are counted.
 func (m MetricDatapointIngestedCount) Add(
 	ctx context.Context,
 	incr int64,
@@ -962,7 +984,7 @@ func (m MetricDatapointIngestedCount) Add(
 // A summary data point counts as its number of quantiles plus two.
 // Exponential histogram data points, and metrics whose name starts with
 // `signoz` or `otelcol`, are not counted.
-// Data points that a metric reduction rule condenses are counted.
+// Data points that a metric reduction rule aggregates away are counted.
 func (m MetricDatapointIngestedCount) AddSet(ctx context.Context, incr int64, set attribute.Set) {
 	if !m.Int64Counter.Enabled(ctx) {
 		return

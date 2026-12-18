@@ -32,6 +32,19 @@ const (
 	// Known values: `clickhouse`, `redpanda`, `consumers`, `zookeeper`,
 	// `gateway`, `signoz`.
 	SigNozIOWorkloadKey = attribute.Key("signoz.io/workload")
+
+	// SigNozMetricReducedKey is the attribute Key conforming to the
+	// "signoz.metric.reduced" semantic conventions. It represents the indicator
+	// that the data points are in a series that a metric reduction rule created.
+	//
+	// Type: string
+	// RequirementLevel: Recommended
+	// Stability: Development
+	//
+	// Examples: "true"
+	// Note: Set to `"true"` on the indexed data points of reduced series and
+	// absent on the others.
+	SigNozMetricReducedKey = attribute.Key("signoz.metric.reduced")
 )
 
 // ConnectorID returns an attribute KeyValue conforming to the "connector_id"
@@ -46,4 +59,11 @@ func ConnectorID(val string) attribute.KeyValue {
 // Kubernetes node is dedicated to.
 func SigNozIOWorkload(val string) attribute.KeyValue {
 	return SigNozIOWorkloadKey.String(val)
+}
+
+// SigNozMetricReduced returns an attribute KeyValue conforming to the
+// "signoz.metric.reduced" semantic conventions. It represents the indicator that
+// the data points are in a series that a metric reduction rule created.
+func SigNozMetricReduced(val string) attribute.KeyValue {
+	return SigNozMetricReducedKey.String(val)
 }

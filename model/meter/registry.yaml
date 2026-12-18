@@ -20,6 +20,17 @@ groups:
         policy_exceptions:
         - naming_convention_attr_has_namespace
         - namespace_not_vendor
+  - id: signoz.metric.reduced
+    type: string
+    stability: development
+    brief: >
+      Indicator that the data points are in a series that a metric reduction
+      rule created.
+    note: |
+      Set to `"true"` on the indexed data points of reduced series and
+      absent on the others.
+    examples:
+    - "true"
   - id: signoz.io/workload
     type: string
     stability: development
