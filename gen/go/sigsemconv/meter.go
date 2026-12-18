@@ -37,14 +37,13 @@ const (
 	// "signoz.metric.reduced" semantic conventions. It represents the indicator
 	// that the data points are in a series that a metric reduction rule created.
 	//
-	// Type: boolean
+	// Type: string
 	// RequirementLevel: Recommended
 	// Stability: Development
 	//
-	// Examples: true
-	// Note: Set to `true` on the indexed data points of reduced series and absent
-	// on the others. Meter attributes are recorded as strings, so the value
-	// is the string `"true"`.
+	// Examples: "true"
+	// Note: Set to `"true"` on the indexed data points of reduced series and
+	// absent on the others.
 	SigNozMetricReducedKey = attribute.Key("signoz.metric.reduced")
 )
 
@@ -65,6 +64,6 @@ func SigNozIOWorkload(val string) attribute.KeyValue {
 // SigNozMetricReduced returns an attribute KeyValue conforming to the
 // "signoz.metric.reduced" semantic conventions. It represents the indicator that
 // the data points are in a series that a metric reduction rule created.
-func SigNozMetricReduced(val bool) attribute.KeyValue {
-	return SigNozMetricReducedKey.Bool(val)
+func SigNozMetricReduced(val string) attribute.KeyValue {
+	return SigNozMetricReducedKey.String(val)
 }

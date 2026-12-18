@@ -11,7 +11,7 @@
 | --- | --- | --- | --- | --- |
 | [`connector_id`](#connector-id) | ![Development](https://img.shields.io/badge/-development-blue) | string | The identifier of the meter connector instance that produced the metric. | `0b8f4a6e-2c1d-4e5f-9a7b-3c6d8e1f2a4b` |
 | [`signoz.io/workload`](#signoz-io-workload) | ![Development](https://img.shields.io/badge/-development-blue) | string | The SigNoz workload a Kubernetes node is dedicated to. | `clickhouse` |
-| [`signoz.metric.reduced`](#signoz-metric-reduced) | ![Development](https://img.shields.io/badge/-development-blue) | boolean | Indicator that the data points are in a series that a metric reduction rule created. | `true` |
+| [`signoz.metric.reduced`](#signoz-metric-reduced) | ![Development](https://img.shields.io/badge/-development-blue) | string | Indicator that the data points are in a series that a metric reduction rule created. | `true` |
 
 ### <a id="connector-id"></a>`connector_id`
 
@@ -40,13 +40,12 @@ Known values: `clickhouse`, `redpanda`, `consumers`, `zookeeper`,
 
 Indicator that the data points are in a series that a metric reduction rule created.
 
-- **Value Type:** boolean
+- **Value Type:** string
 - **Stability:** ![Development](https://img.shields.io/badge/-development-blue)
 - **Examples:** `true`
 
-Set to `true` on the indexed data points of reduced series and absent
-on the others. Meter attributes are recorded as strings, so the value
-is the string `"true"`.
+Set to `"true"` on the indexed data points of reduced series and
+absent on the others.
 
 ## Metrics
 
@@ -124,7 +123,7 @@ attributes the rule kept.
 | [`deployment.environment`](https://github.com/open-telemetry/semantic-conventions/blob/v1.44.0/docs/registry/attributes/deployment.md#deployment-environment) | ![Deprecated](https://img.shields.io/badge/-deprecated-red)<br>Replaced by `deployment.environment.name`. | `Recommended` | string | SigNoz uses this name, which OpenTelemetry has deprecated. | `staging`; `production` |
 | [`host.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.44.0/docs/registry/attributes/host.md#host-name) | ![Development](https://img.shields.io/badge/-development-blue) | `Recommended` | string | Name of the host. On UNIX systems, it may contain what the hostname command returns, or the fully qualified hostname, or another name specified by the user. | `opentelemetry-test` |
 | [`service.name`](https://github.com/open-telemetry/semantic-conventions/blob/v1.44.0/docs/registry/attributes/service.md#service-name) | ![Stable](https://img.shields.io/badge/-stable-lightgreen) | `Recommended` | string | Logical name of the service. | `shoppingcart` |
-| [`signoz.metric.reduced`](#signoz-metric-reduced) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` If the data points are in a reduced series. | boolean | Indicator that the data points are in a series that a metric reduction rule created. | `true` |
+| [`signoz.metric.reduced`](#signoz-metric-reduced) | ![Development](https://img.shields.io/badge/-development-blue) | `Conditionally Required` If the data points are in a reduced series. | string | Indicator that the data points are in a series that a metric reduction rule created. | `true` |
 
 ### <a id="signoz-meter-metric-datapoint-ingested-count"></a>`signoz.meter.metric.datapoint.ingested.count`
 

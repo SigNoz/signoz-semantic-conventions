@@ -32,9 +32,8 @@ export declare const ATTR_SIGNOZ_IO_WORKLOAD: 'signoz.io/workload';
  *
  * @example true
  *
- * @note Set to `true` on the indexed data points of reduced series and absent
- * on the others. Meter attributes are recorded as strings, so the value
- * is the string `"true"`.
+ * @note Set to `"true"` on the indexed data points of reduced series and
+ * absent on the others.
  *
  * @experimental This attribute is experimental and is subject to breaking changes in minor releases of `sigsemconv`.
  */

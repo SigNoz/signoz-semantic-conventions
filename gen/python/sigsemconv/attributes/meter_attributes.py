@@ -20,7 +20,6 @@ Known values: `clickhouse`, `redpanda`, `consumers`, `zookeeper`,
 SIGNOZ_METRIC_REDUCED: Final = "signoz.metric.reduced"
 """
 Indicator that the data points are in a series that a metric reduction rule created.
-Note: Set to `true` on the indexed data points of reduced series and absent
-on the others. Meter attributes are recorded as strings, so the value
-is the string `"true"`.
+Note: Set to `"true"` on the indexed data points of reduced series and
+absent on the others.
 """

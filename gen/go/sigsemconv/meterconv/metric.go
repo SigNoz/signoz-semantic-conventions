@@ -768,8 +768,8 @@ func (m MetricDatapointCount) AddSet(ctx context.Context, incr int64, set attrib
 // AttrSigNozMetricReduced returns an optional attribute for the
 // "signoz.metric.reduced" semantic convention. It represents the indicator that
 // the data points are in a series that a metric reduction rule created.
-func (MetricDatapointCount) AttrSigNozMetricReduced(val bool) attribute.KeyValue {
-	return attribute.Bool("signoz.metric.reduced", val)
+func (MetricDatapointCount) AttrSigNozMetricReduced(val string) attribute.KeyValue {
+	return attribute.String("signoz.metric.reduced", val)
 }
 
 // AttrDeploymentEnvironment returns an optional attribute for the
@@ -855,8 +855,8 @@ func (MetricDatapointCountObservable) Description() string {
 // AttrSigNozMetricReduced returns an optional attribute for the
 // "signoz.metric.reduced" semantic convention. It represents the indicator that
 // the data points are in a series that a metric reduction rule created.
-func (MetricDatapointCountObservable) AttrSigNozMetricReduced(val bool) attribute.KeyValue {
-	return attribute.Bool("signoz.metric.reduced", val)
+func (MetricDatapointCountObservable) AttrSigNozMetricReduced(val string) attribute.KeyValue {
+	return attribute.String("signoz.metric.reduced", val)
 }
 
 // AttrDeploymentEnvironment returns an optional attribute for the

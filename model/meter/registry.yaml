@@ -21,17 +21,16 @@ groups:
         - naming_convention_attr_has_namespace
         - namespace_not_vendor
   - id: signoz.metric.reduced
-    type: boolean
+    type: string
     stability: development
     brief: >
       Indicator that the data points are in a series that a metric reduction
       rule created.
     note: |
-      Set to `true` on the indexed data points of reduced series and absent
-      on the others. Meter attributes are recorded as strings, so the value
-      is the string `"true"`.
+      Set to `"true"` on the indexed data points of reduced series and
+      absent on the others.
     examples:
-    - true
+    - "true"
   - id: signoz.io/workload
     type: string
     stability: development
