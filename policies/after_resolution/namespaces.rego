@@ -94,3 +94,34 @@ deny contains finding if {
 		[s.type, s.name],
 	))
 }
+
+# Reserved namespaces
+
+# `signoz.derived.` holds the metrics users derive from their traces and logs
+# in SigNoz, named by the user. The registry defines nothing under it, so a
+# SigNoz name never collides with a user's.
+
+signoz_reserved_namespaces := {"signoz.derived"}
+
+signoz_reserved(name) if {
+	some namespace in signoz_reserved_namespaces
+	startswith(name, sprintf("%s.", [namespace]))
+}
+
+deny contains finding if {
+	some attr in input.registry.attributes
+	signoz_reserved(attr.key)
+	finding := signoz_attribute_finding(attr, "namespace_reserved", sprintf(
+		"Attribute '%s' is under 'signoz.derived.', which is reserved for user-named derived metrics.",
+		[attr.key],
+	))
+}
+
+deny contains finding if {
+	some s in signoz_signals
+	signoz_reserved(s.name)
+	finding := signoz_signal_finding(s, "namespace_reserved", sprintf(
+		"%s '%s' is under 'signoz.derived.', which is reserved for user-named derived metrics.",
+		[s.type, s.name],
+	))
+}
