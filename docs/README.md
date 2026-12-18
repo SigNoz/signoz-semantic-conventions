@@ -30,6 +30,7 @@
 
 - [`connector_id`](meter.md#connector-id): The identifier of the meter connector instance that produced the metric.
 - [`signoz.io/workload`](meter.md#signoz-io-workload): The SigNoz workload a Kubernetes node is dedicated to.
+- [`signoz.metric.reduced`](meter.md#signoz-metric-reduced): Indicator that the data points are in a series that a metric reduction rule created.
 
 ### [`resource`](resource.md)
 

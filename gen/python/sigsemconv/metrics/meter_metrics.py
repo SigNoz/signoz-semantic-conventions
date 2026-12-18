@@ -89,7 +89,11 @@ sum, min and max when present.
 A summary data point counts as its number of quantiles plus two.
 Exponential histogram data points, and metrics whose name starts with
 `signoz` or `otelcol`, are not counted.
-Data points that a metric reduction rule condenses are not counted.
+Data points that a metric reduction rule aggregates away are not
+counted. Each data point of the reduced series a rule creates, one per
+reduced series per minute, counts as one; these are counted hourly in
+ClickHouse, carry `signoz.metric.reduced`, and have only the resource
+attributes the rule kept.
 """
 
 
@@ -115,7 +119,7 @@ sum, min and max when present.
 A summary data point counts as its number of quantiles plus two.
 Exponential histogram data points, and metrics whose name starts with
 `signoz` or `otelcol`, are not counted.
-Data points that a metric reduction rule condenses are counted.
+Data points that a metric reduction rule aggregates away are counted.
 """
 
 

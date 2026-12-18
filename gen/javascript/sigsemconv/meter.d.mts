@@ -28,6 +28,18 @@ export declare const ATTR_CONNECTOR_ID: 'connector_id';
 export declare const ATTR_SIGNOZ_IO_WORKLOAD: 'signoz.io/workload';
 
 /**
+ * Indicator that the data points are in a series that a metric reduction rule created.
+ *
+ * @example true
+ *
+ * @note Set to `"true"` on the indexed data points of reduced series and
+ * absent on the others.
+ *
+ * @experimental This attribute is experimental and is subject to breaking changes in minor releases of `sigsemconv`.
+ */
+export declare const ATTR_SIGNOZ_METRIC_REDUCED: 'signoz.metric.reduced';
+
+/**
  * The amount of CPU allocatable on a Kubernetes node that runs SigNoz.
  *
  * @note The value is in CPU cores and is recorded once per node every hour.
@@ -65,7 +77,11 @@ export declare const METRIC_SIGNOZ_METER_LOG_SIZE: 'signoz.meter.log.size';
  * A summary data point counts as its number of quantiles plus two.
  * Exponential histogram data points, and metrics whose name starts with
  * `signoz` or `otelcol`, are not counted.
- * Data points that a metric reduction rule condenses are not counted.
+ * Data points that a metric reduction rule aggregates away are not
+ * counted. Each data point of the reduced series a rule creates, one per
+ * reduced series per minute, counts as one; these are counted hourly in
+ * ClickHouse, carry `signoz.metric.reduced`, and have only the resource
+ * attributes the rule kept.
  *
  * @experimental This metric is experimental and is subject to breaking changes in minor releases of `sigsemconv`.
  */
@@ -80,7 +96,7 @@ export declare const METRIC_SIGNOZ_METER_METRIC_DATAPOINT_COUNT: 'signoz.meter.m
  * A summary data point counts as its number of quantiles plus two.
  * Exponential histogram data points, and metrics whose name starts with
  * `signoz` or `otelcol`, are not counted.
- * Data points that a metric reduction rule condenses are counted.
+ * Data points that a metric reduction rule aggregates away are counted.
  *
  * @experimental This metric is experimental and is subject to breaking changes in minor releases of `sigsemconv`.
  */
