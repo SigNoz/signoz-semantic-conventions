@@ -71,13 +71,20 @@ const (
 	// "signoz.exception.mechanism" semantic conventions. It represents the
 	// mechanism that captured the exception.
 	//
-	// Type: Enum
+	// Type: string
 	// RequirementLevel: Recommended
 	// Stability: Development
 	//
-	// Examples: "window.onerror", "manual"
-	// Note: An application can set a value of its own for the exceptions it
-	// reports.
+	// Examples: "manual", "window.onerror", "react.error-boundary"
+	// Note: Any value is valid. Known values:
+	//
+	//   - `manual`: the application reported the exception.
+	//   - `window.onerror`: an uncaught error in a browser page.
+	//   - `window.unhandledrejection`: a promise rejection that a browser page did
+	//     not handle.
+	//   - `react.error-boundary`: an error that a React error boundary caught.
+	//   - `react.root-handler`: an error that reached an error handler of a React
+	//     root.
 	SigNozExceptionMechanismKey = attribute.Key("signoz.exception.mechanism")
 
 	// SigNozExceptionRepeatCountKey is the attribute Key conforming to the
@@ -151,6 +158,13 @@ func SigNozExceptionFingerprint(val ...string) attribute.KeyValue {
 	return SigNozExceptionFingerprintKey.StringSlice(val)
 }
 
+// SigNozExceptionMechanism returns an attribute KeyValue conforming to the
+// "signoz.exception.mechanism" semantic conventions. It represents the mechanism
+// that captured the exception.
+func SigNozExceptionMechanism(val string) attribute.KeyValue {
+	return SigNozExceptionMechanismKey.String(val)
+}
+
 // SigNozExceptionRepeatCount returns an attribute KeyValue conforming to the
 // "signoz.exception.repeat_count" semantic conventions. It represents the number
 // of occurrences of a repeating exception that one record stands for.
@@ -173,27 +187,3 @@ func SigNozReactComponentStack(val string) attribute.KeyValue {
 func SigNozThirdParty(val bool) attribute.KeyValue {
 	return SigNozThirdPartyKey.Bool(val)
 }
-
-// Enum values for signoz.exception.mechanism
-var (
-	// The application reported the exception.
-	//
-	// Stability: development
-	SigNozExceptionMechanismManual = SigNozExceptionMechanismKey.String("manual")
-	// An uncaught error in a browser page.
-	//
-	// Stability: development
-	SigNozExceptionMechanismWindowOnerror = SigNozExceptionMechanismKey.String("window.onerror")
-	// A promise rejection that a browser page did not handle.
-	//
-	// Stability: development
-	SigNozExceptionMechanismWindowUnhandledrejection = SigNozExceptionMechanismKey.String("window.unhandledrejection")
-	// An error that a React error boundary caught.
-	//
-	// Stability: development
-	SigNozExceptionMechanismReactErrorBoundary = SigNozExceptionMechanismKey.String("react.error-boundary")
-	// An error that reached an error handler of a React root.
-	//
-	// Stability: development
-	SigNozExceptionMechanismReactRootHandler = SigNozExceptionMechanismKey.String("react.root-handler")
-)

@@ -51,59 +51,21 @@ export declare const ATTR_SIGNOZ_EXCEPTION_FINGERPRINT: 'signoz.exception.finger
 /**
  * The mechanism that captured the exception.
  *
- * @example window.onerror
  * @example manual
+ * @example window.onerror
+ * @example react.error-boundary
  *
- * @note An application can set a value of its own for the exceptions it reports.
+ * @note Any value is valid. Known values:
+ *
+ *   - `manual`: the application reported the exception.
+ *   - `window.onerror`: an uncaught error in a browser page.
+ *   - `window.unhandledrejection`: a promise rejection that a browser page did not handle.
+ *   - `react.error-boundary`: an error that a React error boundary caught.
+ *   - `react.root-handler`: an error that reached an error handler of a React root.
  *
  * @experimental This attribute is experimental and is subject to breaking changes in minor releases of `sigsemconv`.
  */
 export declare const ATTR_SIGNOZ_EXCEPTION_MECHANISM: 'signoz.exception.mechanism';
-
-/**
- * Enum value "manual" for attribute {@link ATTR_SIGNOZ_EXCEPTION_MECHANISM}.
- *
- * The application reported the exception.
- *
- * @experimental This enum value is experimental and is subject to breaking changes in minor releases of `sigsemconv`.
- */
-export declare const SIGNOZ_EXCEPTION_MECHANISM_VALUE_MANUAL: "manual";
-
-/**
- * Enum value "react.error-boundary" for attribute {@link ATTR_SIGNOZ_EXCEPTION_MECHANISM}.
- *
- * An error that a React error boundary caught.
- *
- * @experimental This enum value is experimental and is subject to breaking changes in minor releases of `sigsemconv`.
- */
-export declare const SIGNOZ_EXCEPTION_MECHANISM_VALUE_REACT_ERROR_BOUNDARY: "react.error-boundary";
-
-/**
- * Enum value "react.root-handler" for attribute {@link ATTR_SIGNOZ_EXCEPTION_MECHANISM}.
- *
- * An error that reached an error handler of a React root.
- *
- * @experimental This enum value is experimental and is subject to breaking changes in minor releases of `sigsemconv`.
- */
-export declare const SIGNOZ_EXCEPTION_MECHANISM_VALUE_REACT_ROOT_HANDLER: "react.root-handler";
-
-/**
- * Enum value "window.onerror" for attribute {@link ATTR_SIGNOZ_EXCEPTION_MECHANISM}.
- *
- * An uncaught error in a browser page.
- *
- * @experimental This enum value is experimental and is subject to breaking changes in minor releases of `sigsemconv`.
- */
-export declare const SIGNOZ_EXCEPTION_MECHANISM_VALUE_WINDOW_ONERROR: "window.onerror";
-
-/**
- * Enum value "window.unhandledrejection" for attribute {@link ATTR_SIGNOZ_EXCEPTION_MECHANISM}.
- *
- * A promise rejection that a browser page did not handle.
- *
- * @experimental This enum value is experimental and is subject to breaking changes in minor releases of `sigsemconv`.
- */
-export declare const SIGNOZ_EXCEPTION_MECHANISM_VALUE_WINDOW_UNHANDLEDREJECTION: "window.unhandledrejection";
 
 /**
  * The number of occurrences of a repeating exception that one record stands for.

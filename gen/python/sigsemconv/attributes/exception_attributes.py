@@ -1,6 +1,5 @@
 # Code generated from semantic convention specification. DO NOT EDIT.
 
-from enum import Enum
 from typing import Final
 
 SIGNOZ_EXCEPTION_CAPPED: Final = "signoz.exception.capped"
@@ -34,7 +33,13 @@ Note: Exceptions of a service with the same values in the same order are occurre
 SIGNOZ_EXCEPTION_MECHANISM: Final = "signoz.exception.mechanism"
 """
 The mechanism that captured the exception.
-Note: An application can set a value of its own for the exceptions it reports.
+Note: Any value is valid. Known values:
+
+- `manual`: the application reported the exception.
+- `window.onerror`: an uncaught error in a browser page.
+- `window.unhandledrejection`: a promise rejection that a browser page did not handle.
+- `react.error-boundary`: an error that a React error boundary caught.
+- `react.root-handler`: an error that reached an error handler of a React root.
 """
 
 SIGNOZ_EXCEPTION_REPEAT_COUNT: Final = "signoz.exception.repeat_count"
@@ -53,16 +58,3 @@ SIGNOZ_THIRD_PARTY: Final = "signoz.third_party"
 Indicator that no frame in the stack trace of the exception comes from the application's own code.
 Note: Absent when the origin of the frames is unknown.
 """
-
-
-class SigNozExceptionMechanismValues(Enum):
-    MANUAL = "manual"
-    """The application reported the exception."""
-    WINDOW_ONERROR = "window.onerror"
-    """An uncaught error in a browser page."""
-    WINDOW_UNHANDLEDREJECTION = "window.unhandledrejection"
-    """A promise rejection that a browser page did not handle."""
-    REACT_ERROR_BOUNDARY = "react.error-boundary"
-    """An error that a React error boundary caught."""
-    REACT_ROOT_HANDLER = "react.root-handler"
-    """An error that reached an error handler of a React root."""

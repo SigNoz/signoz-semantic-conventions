@@ -12,7 +12,7 @@
 | [`signoz.exception.debug_files`](#signoz-exception-debug-files) | ![Development](https://img.shields.io/badge/-development-blue) | string[] | The files in the stack trace of the exception that have a debug ID, as the stack trace names them. | `["https://shop.example.com/assets/widget-842.js","https://shop.example.com/assets/boot-330.js"]` |
 | [`signoz.exception.debug_ids`](#signoz-exception-debug-ids) | ![Development](https://img.shields.io/badge/-development-blue) | string[] | The debug IDs of the files in `signoz.exception.debug_files`. | `["7826879d-c493-4517-a805-2fca78cf62b0","2310fcf1-ac6e-4dea-9a86-4882ca497d42"]` |
 | [`signoz.exception.fingerprint`](#signoz-exception-fingerprint) | ![Development](https://img.shields.io/badge/-development-blue) | string[] | The list of values the application chose to group the exception by. | `["payment-declined","card"]` |
-| [`signoz.exception.mechanism`](#signoz-exception-mechanism) | ![Development](https://img.shields.io/badge/-development-blue) | string | The mechanism that captured the exception. | `window.onerror`; `manual` |
+| [`signoz.exception.mechanism`](#signoz-exception-mechanism) | ![Development](https://img.shields.io/badge/-development-blue) | string | The mechanism that captured the exception. | `manual`; `window.onerror`; `react.error-boundary` |
 | [`signoz.exception.repeat_count`](#signoz-exception-repeat-count) | ![Development](https://img.shields.io/badge/-development-blue) | int | The number of occurrences of a repeating exception that one record stands for. | `42` |
 | [`signoz.react.component_stack`](#signoz-react-component-stack) | ![Development](https://img.shields.io/badge/-development-blue) | string | The component stack that React reports for the exception, starting at the component that threw. | `at PriceTag (https://shop.example.com/assets/index-DYXezIOu.js:9:55780)     at Cart (https://shop.example.com/assets/index-DYXezIOu.js:9:56012)` |
 | [`signoz.third_party`](#signoz-third-party) | ![Development](https://img.shields.io/badge/-development-blue) | boolean | Indicator that no frame in the stack trace of the exception comes from the application's own code. |  |
@@ -66,17 +66,15 @@ The mechanism that captured the exception.
 
 - **Value Type:** string
 - **Stability:** ![Development](https://img.shields.io/badge/-development-blue)
-- **Examples:** `window.onerror`; `manual`
+- **Examples:** `manual`; `window.onerror`; `react.error-boundary`
 
-An application can set a value of its own for the exceptions it reports.
+Any value is valid. Known values:
 
-| Value | Description | Stability |
-| --- | --- | --- |
-| `manual` | The application reported the exception. | ![Development](https://img.shields.io/badge/-development-blue) |
-| `window.onerror` | An uncaught error in a browser page. | ![Development](https://img.shields.io/badge/-development-blue) |
-| `window.unhandledrejection` | A promise rejection that a browser page did not handle. | ![Development](https://img.shields.io/badge/-development-blue) |
-| `react.error-boundary` | An error that a React error boundary caught. | ![Development](https://img.shields.io/badge/-development-blue) |
-| `react.root-handler` | An error that reached an error handler of a React root. | ![Development](https://img.shields.io/badge/-development-blue) |
+- `manual`: the application reported the exception.
+- `window.onerror`: an uncaught error in a browser page.
+- `window.unhandledrejection`: a promise rejection that a browser page did not handle.
+- `react.error-boundary`: an error that a React error boundary caught.
+- `react.root-handler`: an error that reached an error handler of a React root.
 
 ### <a id="signoz-exception-repeat-count"></a>`signoz.exception.repeat_count`
 
