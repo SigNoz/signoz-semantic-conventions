@@ -10,6 +10,24 @@
 - [`signoz.audit.outcome`](audit.md#signoz-audit-outcome): Outcome of the audited operation.
 - [`signoz.audit.verb`](audit.md#signoz-audit-verb): Operation the principal performed on the resource.
 
+### [`browser`](browser.md)
+
+- [`signoz.browser.page_view.id`](browser.md#signoz-browser-page-view-id): The unique identifier of the page view the telemetry belongs to.
+- [`signoz.referrer.domain`](browser.md#signoz-referrer-domain): The host name of `signoz.referrer.url`.
+- [`signoz.referrer.url`](browser.md#signoz-referrer-url): The URL of the page on another origin that linked to the loaded page, without its query and fragment.
+- [`signoz.utm`](browser.md#signoz-utm): The campaign parameters of the URL the page was loaded with, `<key>` being the parameter name without its `utm_` prefix.
+
+### [`exception`](exception.md)
+
+- [`signoz.exception.capped`](exception.md#signoz-exception-capped): Indicator that the record is a summary of the occurrences over the limit of its exception.
+- [`signoz.exception.debug_files`](exception.md#signoz-exception-debug-files): The files in the stack trace of the exception that have a debug ID, as the stack trace names them.
+- [`signoz.exception.debug_ids`](exception.md#signoz-exception-debug-ids): The debug IDs of the files in `signoz.exception.debug_files`.
+- [`signoz.exception.fingerprint`](exception.md#signoz-exception-fingerprint): The list of values the application chose to group the exception by.
+- [`signoz.exception.mechanism`](exception.md#signoz-exception-mechanism): The mechanism that captured the exception.
+- [`signoz.exception.repeat_count`](exception.md#signoz-exception-repeat-count): The number of occurrences of a repeating exception that one record stands for.
+- [`signoz.react.component_stack`](exception.md#signoz-react-component-stack): The component stack that React reports for the exception, starting at the component that threw.
+- [`signoz.third_party`](exception.md#signoz-third-party): Indicator that no frame in the stack trace of the exception comes from the application's own code.
+
 ### [`genai`](genai.md)
 
 - [`signoz.gen_ai.usage.cache_read.input_tokens.cost`](genai.md#signoz-gen-ai-usage-cache-read-input-tokens-cost): The monetary cost of the input tokens served from a provider-managed cache.

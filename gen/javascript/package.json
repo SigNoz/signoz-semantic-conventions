@@ -33,6 +33,26 @@
         "default": "./sigsemconv/audit.cjs"
       }
     },
+    "./browser": {
+      "import": {
+        "types": "./sigsemconv/browser.d.mts",
+        "default": "./sigsemconv/browser.mjs"
+      },
+      "default": {
+        "types": "./sigsemconv/browser.d.cts",
+        "default": "./sigsemconv/browser.cjs"
+      }
+    },
+    "./exception": {
+      "import": {
+        "types": "./sigsemconv/exception.d.mts",
+        "default": "./sigsemconv/exception.mjs"
+      },
+      "default": {
+        "types": "./sigsemconv/exception.d.cts",
+        "default": "./sigsemconv/exception.cjs"
+      }
+    },
     "./genai": {
       "import": {
         "types": "./sigsemconv/genai.d.mts",

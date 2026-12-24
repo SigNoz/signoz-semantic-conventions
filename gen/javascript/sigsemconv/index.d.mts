@@ -9,6 +9,8 @@
 export declare const SCHEMA_URL: 'https://signoz.io/schemas/otel/0.1.0-unreleased';
 
 export * from './audit.mjs';
+export * from './browser.mjs';
+export * from './exception.mjs';
 export * from './genai.mjs';
 export * from './identity.mjs';
 export * from './meter.mjs';
