@@ -83,6 +83,16 @@
         "default": "./sigsemconv/spanmetrics.cjs"
       }
     },
+    "./web": {
+      "import": {
+        "types": "./sigsemconv/web.d.mts",
+        "default": "./sigsemconv/web.mjs"
+      },
+      "default": {
+        "types": "./sigsemconv/web.d.cts",
+        "default": "./sigsemconv/web.cjs"
+      }
+    },
     "./workspace": {
       "import": {
         "types": "./sigsemconv/workspace.d.mts",

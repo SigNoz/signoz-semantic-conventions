@@ -52,6 +52,30 @@
 - [`span.kind`](spanmetrics.md#span-kind): The kind of the aggregated spans.
 - [`status.code`](spanmetrics.md#status-code): The status code of the aggregated spans.
 
+### [`web`](web.md)
+
+- [`signoz.web.browser.page_view.id`](web.md#signoz-web-browser-page-view-id): The unique identifier of the page view the telemetry belongs to.
+- [`signoz.web.csp.blocked_uri`](web.md#signoz-web-csp-blocked-uri): The resource that the Content Security Policy blocked.
+- [`signoz.web.csp.disposition`](web.md#signoz-web-csp-disposition): The disposition of the Content Security Policy that was violated.
+- [`signoz.web.csp.effective_directive`](web.md#signoz-web-csp-effective-directive): The directive of the Content Security Policy that was violated.
+- [`signoz.web.csp.line_number`](web.md#signoz-web-csp-line-number): The line in `signoz.web.csp.source_file` that caused the violation.
+- [`signoz.web.csp.source_file`](web.md#signoz-web-csp-source-file): The URL of the page or script that caused the violation.
+- [`signoz.web.exception.capped`](web.md#signoz-web-exception-capped): Indicator that the record is a summary of the occurrences over the limit of its exception.
+- [`signoz.web.exception.debug_files`](web.md#signoz-web-exception-debug-files): The files in the stack trace of the exception that have a debug ID, as the stack trace names them.
+- [`signoz.web.exception.debug_ids`](web.md#signoz-web-exception-debug-ids): The debug IDs of the files in `signoz.web.exception.debug_files`.
+- [`signoz.web.exception.digest`](web.md#signoz-web-exception-digest): The digest that a framework gives an exception on the server and sends to the browser in place of its message.
+- [`signoz.web.exception.fingerprint`](web.md#signoz-web-exception-fingerprint): The list of values the application chose to group the exception by.
+- [`signoz.web.exception.mechanism`](web.md#signoz-web-exception-mechanism): The mechanism that captured the exception.
+- [`signoz.web.exception.repeat_count`](web.md#signoz-web-exception-repeat-count): The number of occurrences of a repeating exception that one record stands for.
+- [`signoz.web.nextjs.route_type`](web.md#signoz-web-nextjs-route-type): The type of Next.js handler that failed.
+- [`signoz.web.react.component_stack`](web.md#signoz-web-react-component-stack): The component stack that React reports for the exception, starting at the component that threw.
+- [`signoz.web.referrer.domain`](web.md#signoz-web-referrer-domain): The host name of `signoz.web.referrer.url`.
+- [`signoz.web.referrer.url`](web.md#signoz-web-referrer-url): The URL of the page on another origin that linked to the loaded page, without its query and fragment.
+- [`signoz.web.resource.element`](web.md#signoz-web-resource-element): The name of the HTML element whose resource failed to load.
+- [`signoz.web.third_party`](web.md#signoz-web-third-party): Indicator that no frame in the stack trace of the exception comes from the application's own code.
+- [`signoz.web.user_agent.device.type`](web.md#signoz-web-user-agent-device-type): The type of device that the user agent describes.
+- [`signoz.web.utm`](web.md#signoz-web-utm): The campaign parameters of the URL the page was loaded with, `<key>` being the parameter name without its `utm_` prefix.
+
 ### [`workspace`](workspace.md)
 
 - [`signoz.workspace.key.id`](workspace.md#signoz-workspace-key-id): Identifier of the key that authenticated the telemetry.
