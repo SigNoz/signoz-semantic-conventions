@@ -143,10 +143,15 @@ text_maps:
 acronyms:
 - AI
 - CPU
+- CSP
 - DB
 - HTTP
 - ID
+- IDs
 - IO
 - K8S
 - SigNoz
 - UID
+- URI
+- URL
+- UTM

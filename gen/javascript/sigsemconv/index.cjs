@@ -18,6 +18,7 @@ module.exports = {
   ...require('./meter.cjs'),
   ...require('./resource.cjs'),
   ...require('./spanmetrics.cjs'),
+  ...require('./web.cjs'),
   ...require('./workspace.cjs'),
 };
 

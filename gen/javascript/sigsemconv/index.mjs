@@ -14,4 +14,5 @@ export * from './identity.mjs';
 export * from './meter.mjs';
 export * from './resource.mjs';
 export * from './spanmetrics.mjs';
+export * from './web.mjs';
 export * from './workspace.mjs';

@@ -14,4 +14,5 @@ export * from './identity.cjs';
 export * from './meter.cjs';
 export * from './resource.cjs';
 export * from './spanmetrics.cjs';
+export * from './web.cjs';
 export * from './workspace.cjs';

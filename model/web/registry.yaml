@@ -1,0 +1,268 @@
+groups:
+- id: registry.signoz.web
+  type: attribute_group
+  display_name: SigNoz Web Attributes
+  brief: >
+    Attributes that describe a page view in a browser and the visit it belongs to.
+  note: |
+    The `signoz.web.referrer.*` and `signoz.web.utm.*` attributes describe the page load that started the visit.
+  attributes:
+  - id: signoz.web.browser.page_view.id
+    type: string
+    stability: development
+    brief: >
+      The unique identifier of the page view the telemetry belongs to.
+    note: |
+      A page view starts when a page loads and on each navigation to another path inside it. A change of
+      only the query or the fragment stays in the same page view.
+    examples:
+    - "3d1f0c5a9b7e42c886f2a4d0e71b9c35"
+  - id: signoz.web.referrer.url
+    type: string
+    stability: development
+    brief: >
+      The URL of the page on another origin that linked to the loaded page, without its query and fragment.
+    note: |
+      Holds only the origin when the referrer policy of the other site hides the path.
+
+      > [!WARNING]
+      > The path can hold identifiers from the other site.
+    examples:
+    - "https://news.example.com/articles/launch"
+    - "https://search.example.com/"
+  - id: signoz.web.referrer.domain
+    type: string
+    stability: development
+    brief: >
+      The host name of `signoz.web.referrer.url`.
+    examples:
+    - "news.example.com"
+  - id: signoz.web.utm
+    type: template[string]
+    stability: development
+    brief: >
+      The campaign parameters of the URL the page was loaded with, `<key>` being the parameter name without its
+      `utm_` prefix.
+    note: |
+      Known keys: `source`, `medium`, `campaign`, `term` and `content`. For example, `utm_source=newsletter`
+      is `signoz.web.utm.source` with the value `newsletter`.
+    examples:
+    - "newsletter"
+    - "spring_sale"
+
+- id: registry.signoz.web.user_agent
+  type: attribute_group
+  display_name: SigNoz Web User Agent Attributes
+  brief: >
+    Attributes that SigNoz adds next to the upstream `user_agent.*` attributes.
+  attributes:
+  - id: signoz.web.user_agent.device.type
+    type:
+      members:
+      - id: mobile
+        value: "mobile"
+        stability: development
+        brief: >
+          A phone.
+      - id: tablet
+        value: "tablet"
+        stability: development
+        brief: >
+          A tablet.
+      - id: desktop
+        value: "desktop"
+        stability: development
+        brief: >
+          A desktop or laptop computer.
+      - id: tv
+        value: "tv"
+        stability: development
+        brief: >
+          A television, or a device connected to one.
+      - id: bot
+        value: "bot"
+        stability: development
+        brief: >
+          An automated client, such as a crawler.
+    stability: development
+    brief: >
+      The type of device that the user agent describes.
+    note: |
+      Absent when the user agent does not tell the type.
+    examples:
+    - "mobile"
+    - "desktop"
+
+- id: registry.signoz.web.exception
+  type: attribute_group
+  display_name: SigNoz Web Exception Attributes
+  brief: >
+    Attributes that SigNoz adds to an exception, next to the upstream `exception.*` attributes.
+  attributes:
+  - id: signoz.web.exception.mechanism
+    type: string
+    stability: development
+    brief: >
+      The mechanism that captured the exception.
+    note: |
+      Any value is valid. Known values:
+
+      - `manual`: the application reported the exception.
+      - `window.onerror`: an uncaught error in a browser page.
+      - `window.unhandledrejection`: a promise rejection that a browser page did not handle.
+      - `resource.error`: a script, stylesheet or image that failed to load.
+      - `csp.violation`: a violation of a Content Security Policy.
+      - `fetch`: a failed request made with `fetch`.
+      - `xhr`: a failed request made with `XMLHttpRequest`.
+      - `react.error-boundary`: an error that a React error boundary caught.
+      - `react.root-handler`: an error that reached an error handler of a React root.
+      - `nextjs.error-page`: an error that a Next.js error page showed.
+    examples:
+    - "manual"
+    - "window.onerror"
+    - "react.error-boundary"
+  - id: signoz.web.exception.fingerprint
+    type: string[]
+    stability: development
+    brief: >
+      The list of values the application chose to group the exception by.
+    note: |
+      Exceptions of a service with the same values in the same order are occurrences of one exception.
+    examples:
+    - - "payment-declined"
+      - "card"
+  - id: signoz.web.exception.repeat_count
+    type: int
+    stability: development
+    brief: >
+      The number of occurrences of a repeating exception that one record stands for.
+    note: |
+      Includes the occurrence on the record itself. A record without this attribute stands for one occurrence.
+    examples:
+    - 42
+  - id: signoz.web.exception.capped
+    type: boolean
+    stability: development
+    brief: >
+      Indicator that the record is a summary of the occurrences over the limit of its exception.
+    note: |
+      `true` on a summary and absent otherwise. A summary has no stack trace, user or session.
+  - id: signoz.web.exception.debug_files
+    type: string[]
+    stability: development
+    brief: >
+      The files in the stack trace of the exception that have a debug ID, as the stack trace names them.
+    note: |
+      Has the same length and order as `signoz.web.exception.debug_ids`.
+
+      An application with one symbol file for the whole build uses the upstream `app.build_id` instead.
+    examples:
+    - - "https://shop.example.com/assets/widget-842.js"
+      - "https://shop.example.com/assets/boot-330.js"
+  - id: signoz.web.exception.debug_ids
+    type: string[]
+    stability: development
+    brief: >
+      The debug IDs of the files in `signoz.web.exception.debug_files`.
+    note: |
+      A debug ID identifies one build of a file, and is the same in the file and in its source map. For
+      JavaScript it is a lowercase UUID. Other languages have other formats, such as the build ID of a native
+      library.
+    examples:
+    - - "7826879d-c493-4517-a805-2fca78cf62b0"
+      - "2310fcf1-ac6e-4dea-9a86-4882ca497d42"
+  - id: signoz.web.exception.digest
+    type: string
+    stability: development
+    brief: >
+      The digest that a framework gives an exception on the server and sends to the browser in place of its message.
+    note: |
+      The same exception has the same digest in the browser and on the server.
+    examples:
+    - "1325769147"
+  - id: signoz.web.third_party
+    type: boolean
+    stability: development
+    brief: >
+      Indicator that no frame in the stack trace of the exception comes from the application's own code.
+    note: |
+      Absent when the origin of the frames is unknown.
+  - id: signoz.web.resource.element
+    type: string
+    stability: development
+    brief: >
+      The name of the HTML element whose resource failed to load.
+    examples:
+    - "script"
+    - "link"
+    - "img"
+  - id: signoz.web.csp.effective_directive
+    type: string
+    stability: development
+    brief: >
+      The directive of the Content Security Policy that was violated.
+    examples:
+    - "script-src-elem"
+    - "connect-src"
+  - id: signoz.web.csp.blocked_uri
+    type: string
+    stability: development
+    brief: >
+      The resource that the Content Security Policy blocked.
+    note: |
+      A URL, or a word such as `inline`, `eval` or `data` for a resource without one.
+
+      > [!WARNING]
+      > The query of the URL can hold credentials or personal data.
+    examples:
+    - "https://cdn.example.com/widget.js"
+    - "inline"
+  - id: signoz.web.csp.disposition
+    type:
+      members:
+      - id: enforce
+        value: "enforce"
+        stability: development
+        brief: >
+          The policy blocks what violates it.
+      - id: report
+        value: "report"
+        stability: development
+        brief: >
+          The policy only reports what violates it.
+    stability: development
+    brief: >
+      The disposition of the Content Security Policy that was violated.
+    examples:
+    - "enforce"
+  - id: signoz.web.csp.source_file
+    type: string
+    stability: development
+    brief: >
+      The URL of the page or script that caused the violation.
+    examples:
+    - "https://shop.example.com/assets/index-DYXezIOu.js"
+  - id: signoz.web.csp.line_number
+    type: int
+    stability: development
+    brief: >
+      The line in `signoz.web.csp.source_file` that caused the violation.
+    examples:
+    - 42
+  - id: signoz.web.react.component_stack
+    type: string
+    stability: development
+    brief: >
+      The component stack that React reports for the exception, starting at the component that threw.
+    examples:
+    - "\n    at PriceTag (https://shop.example.com/assets/index-DYXezIOu.js:9:55780)\n    at Cart (https://shop.example.com/assets/index-DYXezIOu.js:9:56012)"
+  - id: signoz.web.nextjs.route_type
+    type: string
+    stability: development
+    brief: >
+      The type of Next.js handler that failed.
+    note: |
+      Known values: `render`, `route`, `action`, `proxy` and `middleware`.
+    examples:
+    - "render"
+    - "action"
